@@ -1,0 +1,20 @@
+[2026-12-05 13:53:54,281] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+[2026-12-05 13:53:54,313] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+df: /tmp/.triton/autotune: No such file or directory
+Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
+Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
+[2026-12-05 13:54:03,092] [INFO] [comm.py:658:init_distributed] cdb=None
+[2026-12-05 13:54:03,093] [INFO] [comm.py:689:init_distributed] Initializing TorchBackend in DeepSpeed with backend nccl
+> initializing model parallel with size 2
+MPU DP: [0]
+MPU DP: [1]
+MPU PP: [0]
+MPU PP: [1]
+MPU MP: [0, 1]
+[2026-12-05 13:54:03,102] [INFO] [checkpointing.py:229:model_parallel_cuda_manual_seed] > initializing model parallel cuda seeds on global rank 0, model parallel rank 0, and data parallel rank 0 with model parallel seed: 3952 and data parallel seed: 1234
+Device NVIDIA H100 PCIe | two TP ranks | torch 2.3.0a0+ebedce2
+[2026-12-05 13:54:03,368] [INFO] [comm.py:658:init_distributed] cdb=None
+PASS gpt_j_residual=False bias_dropout_fusion=False output=2.125 input_grad=0.25 attn_bias_grad=1.0 mlp_bias_grad=2
+PASS gpt_j_residual=False bias_dropout_fusion=True output=2.125 input_grad=0.25 attn_bias_grad=1.0 mlp_bias_grad=2
+PASS gpt_j_residual=True bias_dropout_fusion=False output=2.75 input_grad=0.5 attn_bias_grad=2.0 mlp_bias_grad=2
+PASS gpt_j_residual=True bias_dropout_fusion=True output=2.75 input_grad=0.5 attn_bias_grad=2.0 mlp_bias_grad=2

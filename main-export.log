@@ -1,0 +1,139 @@
+[2026-12-05 13:53:54,171] [WARNING] [real_accelerator.py:194:get_accelerator] Setting accelerator to CPU. If you have GPU or other accelerator, we were unable to detect it.
+[2026-12-05 13:53:54,191] [INFO] [real_accelerator.py:239:get_accelerator] Setting ds_accelerator to cpu (auto detect)
+fatal: not a git repository (or any of the parent directories): .git
+No CUDA runtime is found, using CUDA_HOME='/usr/local/cuda'
+For s3 checkpointing, please install boto3 either using requirements/requirements-s3.txt or https://github.com/boto/boto3
+For s3 checkpointing, please install hf_transfer either using requirements/requirements-s3.txt or https://github.com/huggingface/hf_transfer
+Unable to import Mamba kernels. Install them from our requirements/requirements-mamba.txt,     or directly from https://github.com/state-spaces/mamba
+Python 3.10.12 | torch 2.3.0a0+ebedce2 | deepspeed 0.16.5+91d1c55b | transformers 4.51.3
+[2026-12-05 13:54:03,836] [INFO] [comm.py:658:init_distributed] cdb=None
+[2026-12-05 13:54:03,836] [INFO] [comm.py:689:init_distributed] Initializing TorchBackend in DeepSpeed with backend gloo
+Using /tmp/.cache/torch_extensions/py310_cu123 as PyTorch extensions root...
+Creating extension directory /tmp/.cache/torch_extensions/py310_cu123/deepspeed_shm_comm...
+Emitting ninja build file /tmp/.cache/torch_extensions/py310_cu123/deepspeed_shm_comm/build.ninja...
+Building extension module deepspeed_shm_comm...
+Allowing ninja to set a default number of workers... (overridable by setting the environment variable MAX_JOBS=N)
+[1/3] c++ -MMD -MF shm_interface.o.d -DTORCH_EXTENSION_NAME=deepspeed_shm_comm -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1016\" -I/usr/local/lib/python3.10/dist-packages/deepspeed/ops/csrc/cpu/includes -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O2 -fopenmp -c /usr/local/lib/python3.10/dist-packages/deepspeed/ops/csrc/cpu/comm/shm_interface.cpp -o shm_interface.o 
+/usr/local/lib/python3.10/dist-packages/deepspeed/ops/csrc/cpu/comm/shm_interface.cpp: In function ‘void initialize(int, int)’:
+/usr/local/lib/python3.10/dist-packages/deepspeed/ops/csrc/cpu/comm/shm_interface.cpp:42:46: warning: ISO C++ forbids converting a string constant to ‘char*’ [-Wwrite-strings]
+   42 |     if (addr_string == NULL) { addr_string = ""; }
+      |                                              ^~
+/usr/local/lib/python3.10/dist-packages/deepspeed/ops/csrc/cpu/comm/shm_interface.cpp:44:46: warning: ISO C++ forbids converting a string constant to ‘char*’ [-Wwrite-strings]
+   44 |     if (port_string == NULL) { port_string = ""; }
+      |                                              ^~
+[2/3] c++ -MMD -MF shm.o.d -DTORCH_EXTENSION_NAME=deepspeed_shm_comm -DTORCH_API_INCLUDE_EXTENSION_H -DPYBIND11_COMPILER_TYPE=\"_gcc\" -DPYBIND11_STDLIB=\"_libstdcpp\" -DPYBIND11_BUILD_ABI=\"_cxxabi1016\" -I/usr/local/lib/python3.10/dist-packages/deepspeed/ops/csrc/cpu/includes -isystem /usr/local/lib/python3.10/dist-packages/torch/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/lib/python3.10/dist-packages/torch/include/TH -isystem /usr/local/lib/python3.10/dist-packages/torch/include/THC -isystem /usr/include/python3.10 -D_GLIBCXX_USE_CXX11_ABI=1 -fPIC -std=c++17 -O2 -fopenmp -c /usr/local/lib/python3.10/dist-packages/deepspeed/ops/csrc/cpu/comm/shm.cpp -o shm.o 
+/usr/local/lib/python3.10/dist-packages/deepspeed/ops/csrc/cpu/comm/shm.cpp: In function ‘void shm_initialize(int, int, char*, char*)’:
+/usr/local/lib/python3.10/dist-packages/deepspeed/ops/csrc/cpu/comm/shm.cpp:382:43: warning: ‘%d’ directive output may be truncated writing between 1 and 11 bytes into a region of size between 0 and 999 [-Wformat-truncation=]
+  382 |     snprintf(shm_name, NAME_BUF_SIZE, "%s_%d", shm_name_prefix, rank);
+      |                                           ^~
+In file included from /usr/include/stdio.h:894,
+                 from /usr/include/c++/11/cstdio:42,
+                 from /usr/include/c++/11/ext/string_conversions.h:43,
+                 from /usr/include/c++/11/bits/basic_string.h:6608,
+                 from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/c10/core/DeviceType.h:13,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/c10/core/Device.h:3,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/ATen/core/TensorBody.h:11,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/ATen/core/Tensor.h:3,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/ATen/Tensor.h:3,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/autograd/function_hook.h:3,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/autograd/cpp_hook.h:2,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/autograd/variable.h:6,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/autograd/autograd.h:3,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include/torch/autograd.h:3,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include/torch/all.h:7,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/torch/extension.h:5,
+                 from /usr/local/lib/python3.10/dist-packages/deepspeed/ops/csrc/cpu/comm/shm.cpp:6:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:35: note: ‘__builtin___snprintf_chk’ output between 3 and 1012 bytes into a destination of size 1000
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+/usr/local/lib/python3.10/dist-packages/deepspeed/ops/csrc/cpu/comm/shm.cpp:398:51: warning: ‘%d’ directive output may be truncated writing between 1 and 10 bytes into a region of size between 0 and 999 [-Wformat-truncation=]
+  398 |             snprintf(shm_name, NAME_BUF_SIZE, "%s_%d", shm_name_prefix, i);
+      |                                                   ^~
+/usr/local/lib/python3.10/dist-packages/deepspeed/ops/csrc/cpu/comm/shm.cpp:398:47: note: directive argument in the range [0, 2147483646]
+  398 |             snprintf(shm_name, NAME_BUF_SIZE, "%s_%d", shm_name_prefix, i);
+      |                                               ^~~~~~~
+In file included from /usr/include/stdio.h:894,
+                 from /usr/include/c++/11/cstdio:42,
+                 from /usr/include/c++/11/ext/string_conversions.h:43,
+                 from /usr/include/c++/11/bits/basic_string.h:6608,
+                 from /usr/include/c++/11/string:55,
+                 from /usr/include/c++/11/bits/locale_classes.h:40,
+                 from /usr/include/c++/11/bits/ios_base.h:41,
+                 from /usr/include/c++/11/ios:42,
+                 from /usr/include/c++/11/ostream:38,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/c10/core/DeviceType.h:13,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/c10/core/Device.h:3,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/ATen/core/TensorBody.h:11,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/ATen/core/Tensor.h:3,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/ATen/Tensor.h:3,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/autograd/function_hook.h:3,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/autograd/cpp_hook.h:2,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/autograd/variable.h:6,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/autograd/autograd.h:3,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include/torch/autograd.h:3,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/torch/csrc/api/include/torch/all.h:7,
+                 from /usr/local/lib/python3.10/dist-packages/torch/include/torch/extension.h:5,
+                 from /usr/local/lib/python3.10/dist-packages/deepspeed/ops/csrc/cpu/comm/shm.cpp:6:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:71:35: note: ‘__builtin___snprintf_chk’ output between 3 and 1011 bytes into a destination of size 1000
+   71 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   73 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+[3/3] c++ shm_interface.o shm.o -shared -L/usr/local/lib/python3.10/dist-packages/torch/lib -lc10 -ltorch_cpu -ltorch -ltorch_python -o deepspeed_shm_comm.so
+Loading extension module deepspeed_shm_comm...
+Time to load deepspeed_shm_comm op: 19.905985116958618 seconds
+DeepSpeed deepspeed.ops.comm.deepspeed_shm_comm_op built successfully
+> initializing model parallel with size 1
+MPU DP: [0]
+MPU PP: [0]
+MPU MP: [0]
+[2026-12-05 13:54:23,766] [INFO] [checkpointing.py:229:model_parallel_cuda_manual_seed] > initializing model parallel cuda seeds on global rank 0, model parallel rank 0, and data parallel rank 0 with model parallel seed: 3952 and data parallel seed: 1234
+SEED_LAYERS=False BASE_SEED=1234 SEED_FN=None
+Using topology: {ProcessCoord(pipe=0, data=0, model=0): 0}
+[2026-12-05 13:54:23,775] [INFO] [module.py:398:_partition_layers] Partitioning pipeline stages with method type:transformer|mlp
+stage=0 layers=7
+     0: EmbeddingPipe
+     1: _pre_transformer_block
+     2: ParallelTransformerLayerPipe
+     3: ParallelTransformerLayerPipe
+     4: _post_transformer_block
+     5: NormPipe
+     6: EmbeddingPipe
+  loss: partial
+Detected 'pipe-parallel-size' of 0, assuming model is saved as Sequential...
+> building CharLevelTokenizer tokenizer ...
+ > padded vocab (size: 512) with 0 dummy tokens (new size: 512)
+  0%|          | 0/2 [00:00<?, ?it/s]Saving model into fp32 precision...
+Detected MLP naming convention: new
+100%|██████████| 2/2 [00:00<00:00, 2025.74it/s]
+OBS export base_depth=2 effective_branch=1 max_abs_logit_diff=1.1920929e-07
+SEED_LAYERS=False BASE_SEED=1234 SEED_FN=None
+Using topology: {ProcessCoord(pipe=0, data=0, model=0): 0}
+[2026-12-05 13:54:24,160] [INFO] [module.py:398:_partition_layers] Partitioning pipeline stages with method type:transformer|mlp
+stage=0 layers=7
+     0: EmbeddingPipe
+     1: _pre_transformer_block
+     2: ParallelTransformerLayerPipe
+     3: ParallelTransformerLayerPipe
+     4: _post_transformer_block
+     5: NormPipe
+     6: EmbeddingPipe
+  loss: partial
+Detected 'pipe-parallel-size' of 0, assuming model is saved as Sequential...
+> building CharLevelTokenizer tokenizer ...
+ > padded vocab (size: 512) with 0 dummy tokens (new size: 512)
+Saving model into fp32 precision...
+Detected MLP naming convention: new
+  0%|          | 0/2 [00:00<?, ?it/s]100%|██████████| 2/2 [00:00<00:00, 2521.37it/s]
+OBS export base_depth=1 effective_branch=0.5 max_abs_logit_diff=0.169640973
