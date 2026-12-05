@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-repo=$(git rev-parse --show-toplevel)
+suite_dir=$(cd -- "$(dirname -- "$0")" && pwd)
+repo=$(git -C "$suite_dir/../.." rev-parse --show-toplevel)
 suite=/checkout/logs/residual_multipliers_testing
 image=${GPT_NEOX_IMAGE:-gpt-neox:te}
+printf 'GPT-NeoX checkout %s\n' "$(git -C "$repo" rev-parse HEAD)"
 options=(--rm --network none --volume "$repo:/checkout:ro" --workdir /checkout
     --env HOME=/tmp --env PYTHONDONTWRITEBYTECODE=1 --env PYTHONPATH=/checkout:/deps
     --env OMP_NUM_THREADS=1 --env GLOO_SOCKET_IFNAME=lo
@@ -37,7 +39,7 @@ case ${1:-} in
             mkdir /tmp/base
             git -C /checkout archive 1a8424785c9163deafdec6c83f0b79a3eb74c007 | tar -x -C /tmp/base
             cd /tmp/base
-            PYTHONPATH=/tmp/base:/deps exec python "$1" export' bash "$suite/probe.py"
+            PYTHONPATH=/tmp/base:/deps exec python "$1" base-export' bash "$suite/probe.py"
         ;;
     *)
         echo 'Usage: bash run.sh {unit|probe|main-export|tp}' >&2

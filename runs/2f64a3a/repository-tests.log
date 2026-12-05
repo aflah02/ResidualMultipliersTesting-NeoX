@@ -1,0 +1,98 @@
+GPT-NeoX checkout 2f64a3abff3cd3daa6c642c9d92059560d14c348
+============================= test session starts ==============================
+platform linux -- Python 3.10.12, pytest-8.0.0, pluggy-1.4.0 -- /usr/bin/python
+hypothesis profile 'default' -> database=DirectoryBasedExampleDatabase('/tmp/.hypothesis/examples')
+rootdir: /checkout
+configfile: tests/pytest.ini
+plugins: shard-0.1.2, hypothesis-5.35.1, flakefinder-1.1.0, xdist-3.5.0, rerunfailures-13.0, xdoctest-1.0.2, anyio-4.16.0
+collecting ... collected 69 items
+Running 69 items in this shard: tests/unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[default-sequential], tests/unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[default-gpt_j], tests/unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[default-sequential-no-bias], tests/unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[default-gpt_j-no-bias], tests/unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[scaled-sequential], tests/unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[scaled-gpt_j], tests/unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[scaled-sequential-no-bias], tests/unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[scaled-gpt_j-no-bias], tests/unit/test_residual_multipliers.py::test_completep_layer_matches_mup_with_folded_multiplier, tests/unit/test_residual_multipliers.py::test_multipliers_must_be_positive[residual_stream_multiplier], tests/unit/test_residual_multipliers.py::test_multipliers_must_be_positive[residual_branch_multiplier], tests/unit/test_residual_multipliers.py::test_multipliers_reject_layers_they_do_not_reach, tests/unit/test_residual_multipliers.py::test_default_multipliers_allow_other_layer_types, tests/unit/test_residual_multipliers.py::test_export_rejects_residual_multipliers[residual_stream_multiplier], tests/unit/test_residual_multipliers.py::test_export_rejects_residual_multipliers[residual_branch_multiplier], tests/unit/test_residual_multipliers.py::test_layer_matches_hf_granite_decoder_layer, tests/unit/test_gpt_j_residual.py::test_gpt_j_residual_preserves_attention_with_zero_mlp, tests/unit/test_gpt_j_residual.py::test_gpt_j_residual_applies_dropout_to_bias_free_mlp, tests/unit/test_parameterization.py::test_logit_change_transfers_across_width_and_depth, tests/unit/test_convert_neox_to_hf_pipeline.py::test_convert_pipeline_checkpoint[1], tests/unit/test_convert_neox_to_hf_pipeline.py::test_convert_pipeline_checkpoint[2], tests/neox_args/test_mixed_precision.py::test_emitted_precision[config0-fp16-fp16-overrides0], tests/neox_args/test_mixed_precision.py::test_emitted_precision[config1-fp16-fp16-overrides1], tests/neox_args/test_mixed_precision.py::test_emitted_precision[config2-bfloat16-bf16-overrides2], tests/neox_args/test_mixed_precision.py::test_emitted_precision[config3-bfloat16-bf16-overrides3], tests/neox_args/test_mixed_precision.py::test_extra_precision_round_trips_to_workers[fp16-fp16], tests/neox_args/test_mixed_precision.py::test_extra_precision_round_trips_to_workers[bf16-bfloat16], tests/neox_args/test_mixed_precision.py::test_extra_precision_round_trips_to_workers[bfloat16-bfloat16], tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config0-ValueError-fp16 is already specified], tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config1-ValueError-Specify BF16 options only once], tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config2-ValueError-bf16.enabled conflicts], tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config3-ValueError-conflicts], tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config4-ValueError-fp16.type], tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config5-ValueError-fp16.fp16], tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config6-ValueError-bf16.loss_scale], tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config7-ValueError-fp16.unknown], tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config8-TypeError-bf16.enabled], tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config9-ValueError-Unsupported precision], tests/neox_args/test_mixed_precision.py::test_validate_effective_precision_before_emitting, tests/neox_args/test_mixed_precision.py::test_zero_dynamic_loss_scaler[options0-65536-2], tests/neox_args/test_mixed_precision.py::test_zero_dynamic_loss_scaler[options1-4294967296-1], tests/neox_args/test_mixed_precision.py::test_pythia_1b_uses_bfloat16, tests/neox_args/test_neoxargs_commandline.py::test_neoxargs_consume_deepy_args_without_config_dir, tests/neox_args/test_neoxargs_commandline.py::test_neoxargs_consume_deepy_args_without_yml_suffix, tests/neox_args/test_neoxargs_commandline.py::test_neoxargs_consume_deepy_args_with_hostfile_param, tests/neox_args/test_neoxargs_commandline.py::test_neoxargs_consume_deepy_args_with_config_dir, tests/neox_args/test_neoxargs_commandline.py::test_neoxargs_consume_neox_args, tests/neox_args/test_neoxargs_implementation.py::test_neoxargs_duplicates, tests/neox_args/test_neoxargs_load.py::test_gradient_clipping_is_passed_to_deepspeed, tests/neox_args/test_neoxargs_load.py::test_config_rejects_invalid_sampling_before_model_setup[maximum_tokens--1], tests/neox_args/test_neoxargs_load.py::test_config_rejects_invalid_sampling_before_model_setup[temperature--0.1], tests/neox_args/test_neoxargs_load.py::test_config_rejects_invalid_sampling_before_model_setup[temperature-nan], tests/neox_args/test_neoxargs_load.py::test_config_rejects_invalid_sampling_before_model_setup[top_k--1], tests/neox_args/test_neoxargs_load.py::test_config_rejects_invalid_sampling_before_model_setup[top_p-1.01], tests/neox_args/test_neoxargs_load.py::test_clip_grad_with_gradient_clipping_raises, tests/neox_args/test_neoxargs_load.py::test_strip_deprecated_config_keys, tests/neox_args/test_neoxargs_load.py::test_gradient_clipping_default_matches_deepspeed, tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_125M_local_setup, tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_125M_local_setup_text_generation, tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_350M_local_setup, tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_760M_local_setup, tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_2_7B_local_setup, tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_6_7B_local_setup, tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_13B_local_setup, tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_1_3B_local_setup, tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_175B_local_setup, tests/neox_args/test_neoxargs_load.py::test_neoxargs_fail_instantiate_without_required_params, tests/neox_args/test_neoxargs_load.py::test_neoxargs_fail_instantiate_without_any_params, tests/neox_args/test_neoxargs_usage.py::test_neoxargs_usage
+
+../checkout/tests/unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[default-sequential] PASSED [  1%]
+../checkout/tests/unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[default-gpt_j] PASSED [  2%]
+../checkout/tests/unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[default-sequential-no-bias] PASSED [  4%]
+../checkout/tests/unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[default-gpt_j-no-bias] PASSED [  5%]
+../checkout/tests/unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[scaled-sequential] PASSED [  7%]
+../checkout/tests/unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[scaled-gpt_j] PASSED [  8%]
+../checkout/tests/unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[scaled-sequential-no-bias] PASSED [ 10%]
+../checkout/tests/unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[scaled-gpt_j-no-bias] PASSED [ 11%]
+../checkout/tests/unit/test_residual_multipliers.py::test_completep_layer_matches_mup_with_folded_multiplier PASSED [ 13%]
+../checkout/tests/unit/test_residual_multipliers.py::test_multipliers_must_be_positive[residual_stream_multiplier] PASSED [ 14%]
+../checkout/tests/unit/test_residual_multipliers.py::test_multipliers_must_be_positive[residual_branch_multiplier] PASSED [ 15%]
+../checkout/tests/unit/test_residual_multipliers.py::test_multipliers_reject_layers_they_do_not_reach PASSED [ 17%]
+../checkout/tests/unit/test_residual_multipliers.py::test_default_multipliers_allow_other_layer_types PASSED [ 18%]
+../checkout/tests/unit/test_residual_multipliers.py::test_export_rejects_residual_multipliers[residual_stream_multiplier] PASSED [ 20%]
+../checkout/tests/unit/test_residual_multipliers.py::test_export_rejects_residual_multipliers[residual_branch_multiplier] PASSED [ 21%]
+../checkout/tests/unit/test_residual_multipliers.py::test_layer_matches_hf_granite_decoder_layer PASSED [ 23%]
+../checkout/tests/unit/test_gpt_j_residual.py::test_gpt_j_residual_preserves_attention_with_zero_mlp PASSED [ 24%]
+../checkout/tests/unit/test_gpt_j_residual.py::test_gpt_j_residual_applies_dropout_to_bias_free_mlp PASSED [ 26%]
+../checkout/tests/unit/test_parameterization.py::test_logit_change_transfers_across_width_and_depth PASSED [ 27%]
+../checkout/tests/unit/test_convert_neox_to_hf_pipeline.py::test_convert_pipeline_checkpoint[1] PASSED [ 28%]
+../checkout/tests/unit/test_convert_neox_to_hf_pipeline.py::test_convert_pipeline_checkpoint[2] PASSED [ 30%]
+../checkout/tests/neox_args/test_mixed_precision.py::test_emitted_precision[config0-fp16-fp16-overrides0] PASSED [ 31%]
+../checkout/tests/neox_args/test_mixed_precision.py::test_emitted_precision[config1-fp16-fp16-overrides1] PASSED [ 33%]
+../checkout/tests/neox_args/test_mixed_precision.py::test_emitted_precision[config2-bfloat16-bf16-overrides2] PASSED [ 34%]
+../checkout/tests/neox_args/test_mixed_precision.py::test_emitted_precision[config3-bfloat16-bf16-overrides3] PASSED [ 36%]
+../checkout/tests/neox_args/test_mixed_precision.py::test_extra_precision_round_trips_to_workers[fp16-fp16] PASSED [ 37%]
+../checkout/tests/neox_args/test_mixed_precision.py::test_extra_precision_round_trips_to_workers[bf16-bfloat16] PASSED [ 39%]
+../checkout/tests/neox_args/test_mixed_precision.py::test_extra_precision_round_trips_to_workers[bfloat16-bfloat16] PASSED [ 40%]
+../checkout/tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config0-ValueError-fp16 is already specified] PASSED [ 42%]
+../checkout/tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config1-ValueError-Specify BF16 options only once] PASSED [ 43%]
+../checkout/tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config2-ValueError-bf16.enabled conflicts] PASSED [ 44%]
+../checkout/tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config3-ValueError-conflicts] PASSED [ 46%]
+../checkout/tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config4-ValueError-fp16.type] PASSED [ 47%]
+../checkout/tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config5-ValueError-fp16.fp16] PASSED [ 49%]
+../checkout/tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config6-ValueError-bf16.loss_scale] PASSED [ 50%]
+../checkout/tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config7-ValueError-fp16.unknown] PASSED [ 52%]
+../checkout/tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config8-TypeError-bf16.enabled] PASSED [ 53%]
+../checkout/tests/neox_args/test_mixed_precision.py::test_invalid_precision_rejected[config9-ValueError-Unsupported precision] PASSED [ 55%]
+../checkout/tests/neox_args/test_mixed_precision.py::test_validate_effective_precision_before_emitting PASSED [ 56%]
+../checkout/tests/neox_args/test_mixed_precision.py::test_zero_dynamic_loss_scaler[options0-65536-2] PASSED [ 57%]
+../checkout/tests/neox_args/test_mixed_precision.py::test_zero_dynamic_loss_scaler[options1-4294967296-1] PASSED [ 59%]
+../checkout/tests/neox_args/test_mixed_precision.py::test_pythia_1b_uses_bfloat16 PASSED [ 60%]
+../checkout/tests/neox_args/test_neoxargs_commandline.py::test_neoxargs_consume_deepy_args_without_config_dir PASSED [ 62%]
+../checkout/tests/neox_args/test_neoxargs_commandline.py::test_neoxargs_consume_deepy_args_without_yml_suffix PASSED [ 63%]
+../checkout/tests/neox_args/test_neoxargs_commandline.py::test_neoxargs_consume_deepy_args_with_hostfile_param PASSED [ 65%]
+../checkout/tests/neox_args/test_neoxargs_commandline.py::test_neoxargs_consume_deepy_args_with_config_dir PASSED [ 66%]
+../checkout/tests/neox_args/test_neoxargs_commandline.py::test_neoxargs_consume_neox_args PASSED [ 68%]
+../checkout/tests/neox_args/test_neoxargs_implementation.py::test_neoxargs_duplicates PASSED [ 69%]
+../checkout/tests/neox_args/test_neoxargs_load.py::test_gradient_clipping_is_passed_to_deepspeed PASSED [ 71%]
+../checkout/tests/neox_args/test_neoxargs_load.py::test_config_rejects_invalid_sampling_before_model_setup[maximum_tokens--1] PASSED [ 72%]
+../checkout/tests/neox_args/test_neoxargs_load.py::test_config_rejects_invalid_sampling_before_model_setup[temperature--0.1] PASSED [ 73%]
+../checkout/tests/neox_args/test_neoxargs_load.py::test_config_rejects_invalid_sampling_before_model_setup[temperature-nan] PASSED [ 75%]
+../checkout/tests/neox_args/test_neoxargs_load.py::test_config_rejects_invalid_sampling_before_model_setup[top_k--1] PASSED [ 76%]
+../checkout/tests/neox_args/test_neoxargs_load.py::test_config_rejects_invalid_sampling_before_model_setup[top_p-1.01] PASSED [ 78%]
+../checkout/tests/neox_args/test_neoxargs_load.py::test_clip_grad_with_gradient_clipping_raises PASSED [ 79%]
+../checkout/tests/neox_args/test_neoxargs_load.py::test_strip_deprecated_config_keys PASSED [ 81%]
+../checkout/tests/neox_args/test_neoxargs_load.py::test_gradient_clipping_default_matches_deepspeed PASSED [ 82%]
+../checkout/tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_125M_local_setup PASSED [ 84%]
+../checkout/tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_125M_local_setup_text_generation PASSED [ 85%]
+../checkout/tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_350M_local_setup PASSED [ 86%]
+../checkout/tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_760M_local_setup PASSED [ 88%]
+../checkout/tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_2_7B_local_setup PASSED [ 89%]
+../checkout/tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_6_7B_local_setup PASSED [ 91%]
+../checkout/tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_13B_local_setup PASSED [ 92%]
+../checkout/tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_1_3B_local_setup PASSED [ 94%]
+../checkout/tests/neox_args/test_neoxargs_load.py::test_neoxargs_load_arguments_175B_local_setup PASSED [ 95%]
+../checkout/tests/neox_args/test_neoxargs_load.py::test_neoxargs_fail_instantiate_without_required_params PASSED [ 97%]
+../checkout/tests/neox_args/test_neoxargs_load.py::test_neoxargs_fail_instantiate_without_any_params PASSED [ 98%]
+../checkout/tests/neox_args/test_neoxargs_usage.py::test_neoxargs_usage PASSED [100%]
+
+=============================== warnings summary ===============================
+../usr/local/lib/python3.10/dist-packages/wandb/analytics/sentry.py:90
+  /usr/local/lib/python3.10/dist-packages/wandb/analytics/sentry.py:90: SentryHubDeprecationWarning: `sentry_sdk.Hub` is deprecated and will be removed in a future major release. Please consult our 1.x to 2.x migration guide for details on how to migrate `Hub` usage to the new API: https://docs.sentry.io/platforms/python/migration/1.x-to-2.x
+    self.hub = sentry_sdk.Hub(client)
+
+<string>:8
+  <string>:8: PytestDeprecationWarning: A private pytest class or function was used.
+
+tests/unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[default-sequential]
+  /checkout/tests/conftest.py:43: UserWarning: Running test without verifying torch version, please provide an expected torch version with --torch_ver
+    warnings.warn(
+
+tests/unit/test_residual_multipliers.py::test_layer_scales_skip_and_branch[default-sequential]
+  /checkout/tests/conftest.py:52: UserWarning: Running test without verifying cuda version, please provide an expected cuda version with --cuda_ver
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 69 passed, 4 warnings in 41.53s ========================
